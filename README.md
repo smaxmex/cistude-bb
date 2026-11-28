@@ -1,6 +1,6 @@
-# CISTUDE-BB-BBC
+# CISTUDE-BB-C64
 
-**Code d'Instruction Symbolique Tout Usage pour Débutants et Experts, dérivé du BBC BASIC pour BBC Micro**
+**Code d'Instruction Symbolique Tout Usage pour Débutants et Experts, dérivé du BBC BASIC pour BBC Commodore 64**
 
 CISTUDE-BB est une adaptation du célèbre langage **BBC BASIC**, caractérisée par la localisation des commandes en langue française. Dans son état actuel, les mots-clés et les instructions du BASIC ont été entièrement traduits, tandis que les messages d'erreur sont encore en phase de finalisation.
 
@@ -22,13 +22,8 @@ Bien que la structure du code reste parfaitement compatible, il convient de prê
 
 ## Prérequis et utilisation
 
-Pour exécuter **CISTUDE-BB** sur un émulateur BBC Micro (ex. BeebEM) :
+Pour exécuter **CISTUDE-BB** sur un émulateur de Commodore 64 (ex. VICE) :
 
-1. Télécharger le fichier `cistude.rom`
-
-2. Configurer le fichier mentionné comme ROM BASIC dans l'émulateur BBC Micro
-
-3. Redémarrer l'émulateur (« Reset »)
 
 ## Assembleur intégré
 
