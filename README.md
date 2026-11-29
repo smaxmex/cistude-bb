@@ -22,13 +22,42 @@ Bien que la structure du code reste parfaitement compatible, il convient de prê
 
 ## Prérequis et utilisation
 
-Pour exécuter **CISTUDE-BB** sur un émulateur de Commodore 64 (ex. VICE) :
+Pour exécuter **CISTUDE-BB-C64** sur un émulateur Commodore 64 (par exemple VICE) ou un vrai Commodore 64/128:
 
+1. Téléchargez le fichier PRG système.
+2. Chargez-le et exécutez-le à l'aide de la commande:
+```basic
+LOAD "CISTUDE-BB",8
+RUN
+```
+
+## Utilitaire DISQUE et gestion de fichiers
+
+Le langage original ne dispose pas de commandes natives pour les opérations d'E/S sur disque (telles que la lecture du répertoire, le renommage de fichiers, l'initialisation ou le formatage d'une disquette). Pour pallier cette lacune, l'utilitaire **DISQUE** est inclus dans le dépôt; il intègre toutes les fonctionnalités nécessaires à la gestion des fichiers.
 
 ## Assembleur intégré
 
-L'assembleur intégré fonctionne, mais présente quelques anomalies. Par exemple, l'instruction `ORA` du processeur 6502 dans l'assembleur de CISTUDE-BB est devenue `OUA`, utilisant le jeton `OR` du BBC BASIC. Il a été décidé de privilégier la traduction en français (`OU`) de la commande `OR` plutôt que de laisser intacte l'instruction `ORA` de l'assembleur.
+L'utilitaire DISQUE est entièrement développé en langage assembleur, en tirant parti de l'**assembleur intégré** hérité de BBC BASIC. Lors de la programmation en assembleur au sein de l'environnement CISTUDE-BB, il convient de prendre en compte certaines particularités syntaxiques et architecturales :
 
+* **Mnémonique ORA** : L'instruction `ORA` (Logical OR with Accumulator) s'exprime par le mnémonique **`OUA`**.
+* **Notation hexadécimale** : Le préfixe utilisé pour les valeurs hexadécimales est **`&`** (au lieu du symbole classique `$` couramment employé dans les assembleurs pour C64).
+* **Accès aux registres vidéo/E/S (`&D020` / `&D021`)** : Pour modifier directement les couleurs de la bordure et de l'arrière-plan via les emplacements mémoire `&D020` et `&D021`, il est indispensable de modifier au préalable la configuration mémoire du registre CPU `&01`, afin de rendre visibles les registres d'E/S à la place de la ROM. Le bloc de code doit être structuré comme suit :
+
+```assembly
+SEI          ; Désactive les interruptions
+LDA &01
+PHA          ; Sauvegarde la configuration mémoire actuelle sur la pile
+LDA #&36     ; Sélectionne la carte mémoire avec les E/S activées
+STA &01
+
+; --- Début du code de modification des registres d'E/S (ex. &D020 / &D021) ---
+; ...
+; --- Fin du code de modification ---
+
+PLA          ; Restaure la configuration mémoire d'origine
+STA &01
+CLI          ; Réactive les interruptions
+```
 ## Propriété intellectuelle et mentions relatives aux droits
 
 Ce projet est une modification d'une œuvre préexistante et ne revendique pas la titularité du code source ni du binaire original. La propriété intellectuelle est répartie de la manière suivante :
