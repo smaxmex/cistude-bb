@@ -1,4 +1,4 @@
-CISTUDE BB		  BBC BASIC
+CISTUDE BB	  	  BBC BASIC
 
 A                 TO
 ABS               ABS
@@ -20,10 +20,10 @@ CODE              ASC
 COMPTE            COUNT
 COS               COS
 COULEUR           COLOUR
-DANS			  INSTR
+DANS              INSTR
 DEF               DEF
 DES               OFF
-DIAG	          REPORT
+DIAG              REPORT
 DIV               DIV
 DONNEES           DATA
 DIM               DIM
@@ -35,20 +35,20 @@ ENTREE#           INPUT#
 ERL               ERL
 ERR               ERR
 ERREUR            ERROR
-ECRIS			  PRINT
-ECRIS#			  PRINT#
+ECRIS             PRINT
+ECRIS#            PRINT#
 ESP               SPC
 EVAL              EVAL
 EXP               EXP
 ENCHAINE          CHAIN
 ENR               SAVE
-ET				  AND
-EXEC	          RUN
+ET                AND
+EXEC              RUN
 FAUX              FALSE
 FIN               END
 FINPROC           ENDPROC
 FN                FN
-GCH$			  LEFT$
+GCH$              LEFT$
 INVOQUE           GOSUB
 JUSQUA            UNTIL
 JS                ADVAL
@@ -60,10 +60,10 @@ LN                LN
 LOG               LOG
 LOCALE            LOCAL		
 LONG              LEN
-MILIEU$			  MID$
+MILIEU$           MID$
 MOD               MOD
 MODO              MODE
-NON				  NOT
+NON               NOT
 NT                CLS
 NVO	              NEW
 OU                OR
@@ -80,9 +80,9 @@ P-S               HIMEM
 RAD               RAD
 RC                SQR
 REVIENS           RETURN
-RELIS	          RESTORE
+RELIS             RESTORE
 REM               REM
-RENUM			  RENUMBER
+RENUM             RENUMBER
 REPETE            REPEAT
 SIN               SIN
 SGN               SGN
@@ -95,9 +95,9 @@ TAN               TAN
 TOUCHE            INKEY
 TOUCHE$           INKEY$
 TEMPS             TIME
-LIRE-O		      GET
+LIRE-O            GET
 LIRE$             GET$
-TRACE			  TRACE
+TRACE             TRACE
 UV                VDU
 UTIL              USR
 VA	              GOTO
@@ -107,6 +107,8 @@ CHANGE	          NEXT
 VM                WIDTH
 VRAI              TRUE
 
+Les commandes suivantes ne fonctionnent que dans cette version, et non dans celle pour Commodore 64 :
+
 ADSR               ENVELOPE
 BOUGE              MOVE
 CG                 GCOL
@@ -115,12 +117,16 @@ EXT#               EXT#
 FERME#             CLOSE#
 FF#                EOF#
 GRAPH              PLOT
-LC				   OSCLI
+LC                 OSCLI
 LIRE-O#	           BGET#
 NG                 CLG
-METS-O#			   BPUT#
+METS-O#            BPUT#
 OUVRE-A            OPENUP
 OUVRE-S            OPENOUT
 OUVRE-E            OPENIN
 PTR#               PTR#
-SON				   SOUND
+SON                SOUND
+
+La commande LET a été supprimée, car elle n'est pas nécessaire.
+
+L'assembleur intégré fonctionne, mais présente des anomalies. Par exemple, l'instruction ORA du 6502 est devenue OUA dans l'assembleur de CISTUDE, en utilisant le jeton OR du BBC BASIC. On a préféré privilégier la traduction correcte en français - O - de la commande OR, plutôt que de laisser intacte l'instruction ORA de l'assembleur.
